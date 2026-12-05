@@ -66,6 +66,12 @@ section{margin-top:46px}
 .tcard .cn{font-size:13.5px;font-weight:800;line-height:1.35;color:#fff}
 .tcard .cm{font-size:11px;color:var(--dim);font-weight:700;margin-top:3px;letter-spacing:.04em}
 .tcard .sc{float:right;font-size:15px;font-weight:900;color:var(--red)}
+.copies{flex:none;font-size:12px;font-weight:900;padding:2px 7px;border-radius:6px;
+  border:1px solid currentColor;line-height:1.4;white-space:nowrap}
+.copies.c4{color:#ff1744;background:rgba(255,23,68,.14)}
+.copies.c3{color:#ffb300;background:rgba(255,179,0,.12)}
+.copies.c2{color:#7e9cff;background:rgba(126,156,255,.12)}
+.copies.c1{color:#9d94b8;background:rgba(157,148,184,.12)}
 /* ---------- function matrix ---------- */
 .matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .mcell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -228,8 +234,15 @@ document.getElementById("sA").textContent = C.filter(c=>c.tier==="A").length;
       const d = document.createElement("div");
       d.className = "tcard";
       d.style.borderLeftColor = COLOR[c.color];
-      d.innerHTML = '<img class="th" loading="lazy" src="thumb/'+c.num+'.webp" alt=""><span class="sc">'+c.score+'</span><div class="cn">'+esc(c.name)+'</div>'+
-                    '<div class="cm">'+c.id+' · L'+(c.level||"")+' · '+c.color+' · '+c.rarity+'</div>';
+      d.innerHTML = '<img class="th" loading="lazy" src="thumb/'+c.num+'.webp" alt="">'+
+                    '<div style="flex:1 1 auto;min-width:0">'+
+                      '<div style="display:flex;align-items:flex-start;gap:7px">'+
+                        '<div class="cn" style="flex:1 1 auto">'+esc(c.name)+'</div>'+
+                        '<span class="copies c'+c.copies+'">×'+c.copies+'</span>'+
+                      '</div>'+
+                      '<div class="cm">'+c.id+' · L'+(c.level||"")+' · '+c.color+' · '+c.rarity+
+                        ' · <b style="color:#ff6b81">score '+c.score+'</b></div>'+
+                    '</div>';
       d.onclick = () => { document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"center"});
                           setQuery(c.name); };
       inner.appendChild(d);
