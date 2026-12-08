@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丹丹漢堡 Dan Dan Burger｜速食南霸天・官方形象網站（ fans made ）</title>
+<meta name="description" content="丹丹漢堡品牌形象網站 — 1984 年從高雄前金出發，中西合併的南霸天速食傳奇。">
+<style>
+  :root{
+    --red:#D22B2B; --red-dark:#9E1B1B; --cream:#FFF8EC; --bun:#F5C469;
+    --bun-dark:#E0A23C; --ink:#2B1B12; --lettuce:#4E9A51; --cheese:#FFC93C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
+  .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.25rem;color:var(--red)}
+  .logo .bun{width:34px;height:34px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 30%,var(--bun),var(--bun-dark));box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);position:relative}
+  .logo .bun::after{content:"";position:absolute;left:15%;right:15%;top:46%;height:5px;border-radius:3px;background:var(--lettuce)}
+  nav ul{display:flex;gap:1.4rem;list-style:none;font-weight:700}
+  nav ul a:hover{color:var(--red)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* hero */
+  header.hero{background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 70%);color:#fff;text-align:center;padding:4.5rem 1.2rem 5.5rem;position:relative;overflow:hidden}
+  .hero .burger{font-size:4.2rem;display:block;margin-bottom:.6rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:.06em;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .hero .en{font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:.35em;text-transform:uppercase;opacity:.85;margin:.4rem 0 1.4rem}
+  .hero p.tag{max-width:560px;margin:0 auto 2rem;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--cheese);color:var(--ink);font-weight:900;padding:.85rem 2.2rem;border-radius:999px;box-shadow:0 4px 0 var(--bun-dark);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0}
+
+  section{max-width:1080px;margin:0 auto;padding:3.2rem 1.2rem}
+  h2{font-size:1.7rem;color:var(--red);margin-bottom:1.4rem;display:flex;align-items:center;gap:.6rem}
+  h2::before{content:"";width:10px;height:1.6em;background:var(--red);border-radius:4px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;text-align:center}
+  .stat{background:#fff;border:2px solid var(--red);border-radius:16px;padding:1.1rem .6rem;box-shadow:0 3px 0 var(--red)}
+  .stat b{display:block;font-size:1.9rem;color:var(--red)}
+  .stat span{font-size:.85rem}
+
+  /* menu cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+  .card{background:#fff;border-radius:18px;padding:1.4rem;border-top:6px solid var(--red);box-shadow:0 4px 14px rgba(43,27,18,.12);transition:transform .15s}
+  .card:hover{transform:translateY(-4px)}
+  .card .emo{font-size:2.2rem}
+  .card h3{margin:.5rem 0 .3rem;color:var(--red-dark)}
+  .card p{font-size:.92rem;color:#5c4636}
+  .badge{display:inline-block;background:var(--lettuce);color:#fff;font-size:.72rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;margin-top:.5rem}
+
+  /* timeline */
+  .timeline{border-left:4px solid var(--bun);padding-left:1.4rem;list-style:none}
+  .timeline li{margin-bottom:1.2rem;position:relative}
+  .timeline li::before{content:"";position:absolute;left:-1.95rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--cream)}
+  .timeline b{color:var(--red)}
+
+  /* news */
+  .news article{background:#fff;border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:.9rem;box-shadow:0 2px 8px rgba(43,27,18,.1)}
+  .news time{font-size:.8rem;color:#8a6d52;font-weight:700}
+  .news h3{color:var(--red-dark);font-size:1.05rem}
+
+  /* branches */
+  .branches{columns:2;gap:1rem;font-size:.95rem}
+  @media(max-width:640px){.branches{columns:1}}
+  .branches li{margin-bottom:.45rem;list-style:none}
+  .branches li::before{content:"📍 "}
+
+  footer{background:var(--ink);color:#e8d9c5;text-align:center;padding:2.2rem 1rem;font-size:.85rem}
+  footer .disc{max-width:640px;margin:.6rem auto 0;opacity:.75}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="bun"></span>丹丹漢堡</a>
+    <ul>
+      <li><a href="#story">品牌故事</a></li>
+      <li><a href="#menu">招牌菜單</a></li>
+      <li><a href="#news">最新消息</a></li>
+      <li><a href="#branches">門市據點</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="burger">🍔</span>
+  <h1>丹丹漢堡</h1>
+  <div class="en">Dan Dan Burger — Since 1984</div>
+  <p class="tag">從高雄前金出發的「速食南霸天」。漢堡配麵線、粥配炸雞——東西合併，只在南台灣，就是這麼有個性。</p>
+  <a class="btn" href="#branches">找最近的丹丹 →</a>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" height="70"><path d="M0,40 C360,90 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,90 L0,90 Z" fill="#FFF8EC"/></svg>
+</header>
+
+<section class="stats">
+  <div class="stat"><b>1984</b><span>創於高雄前金</span></div>
+  <div class="stat"><b>40+</b><span>年歷史</span></div>
+  <div class="stat"><b>40+</b><span>家門市</span></div>
+  <div class="stat"><b>3</b><span>縣市：台南・高雄・屏東</span></div>
+  <div class="stat"><b>12</b><span>台南市門市</span></div>
+</section>
+
+<section id="story">
+  <h2>品牌故事</h2>
+  <ul class="timeline">
+    <li><b>1984</b>｜第一家店於高雄市前金區開業，主打漢堡＋台式麵線羹的獨特組合。</li>
+    <li><b>1990s–2010s</b>｜穩健展店於台南、高雄、屏東，被媒體稱為「速食南霸天」。</li>
+    <li><b>2009</b>｜因「丹丹之亂」紅遍 PTT，網路聲量爆炸 💥</li>
+    <li><b>2019</b>｜全台門市穩定維持 40 餘家，獲選網友最愛十大早餐店第一名。</li>
+    <li><b>2026</b>｜菜單煥新：9 月推出全新 4 件組「呷飽餐」與台味新單點。</li>
+  </ul>
+</section>
+
+<section id="menu">
+  <h2>招牌菜單</h2>
+  <div class="cards">
+    <div class="card"><span class="emo">🍔</span><h3>丹丹漢堡</h3><p>同名招牌漢堡，漢堡排多汁、麵包香軟，丹丹的靈魂本尊。</p><span class="badge">镇店之寶</span></div>
+    <div class="card"><span class="emo">🍜</span><h3>赤肉麵線羹</h3><p>台式古早味麵線羹，料多味濃，南部人的早餐信仰。</p><span class="badge">中式最強</span></div>
+    <div class="card"><span class="emo">🍗</span><h3>脆皮炸雞</h3><p>金黃酥脆的炸鸡经典款，西式阵营的门面担当。</p><span class="badge">西餐代表</span></div>
+    <div class="card"><span class="emo">🥣</span><h3>五穀瘦肉粥</h3><p>溫潤五穀粥，台灣人早餐的另一個正統選擇。</p><span class="badge">養生之選</span></div>
+    <div class="card"><span class="emo">🌽</span><h3>玉米濃湯</h3><p>濃郁香甜，搭配漢堡或炸雞都邪惡對味。</p><span class="badge">人氣配角</span></div>
+    <div class="card"><span class="emo">🍟</span><h3>地瓜薯條</h3><p>香甜地瓜製品，南部小孩的邪惡快樂來源。</p><span class="badge">新品焦點</span></div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <h2>最新消息</h2>
+  <article><time>2026-09-12</time><h3>全新菜單登場：4 件組「呷飽餐」開賣</h3><p>2026 年菜單煥新，新增台味單點與秋冬熱飲，經典排骨酥強勢回歸。</p></article>
+  <article><time>2026-05-15</time><h3>台南成功店人氣長虹</h3><p>在地人激推必點 Top 5 出爐，中西合併套餐 CP 值 still 無敵。</p></article>
+  <article><time>2019-06-01</time><h3>網友最愛十大早餐店冠軍</h3><p>自由時報報導網友票選，丹丹漢堡拿下十大早餐店第一名的殊榮。</p></article>
+</section>
+
+<section id="branches">
+  <h2>門市據點（台南市・12 間）</h2>
+  <ul class="branches">
+    <li>仁德店｜台南市仁德區中山路272號</li>
+    <li>佳里店｜台南市佳里區延平路191號</li>
+    <li>成功店｜台南市北區成功路380號</li>
+    <li>安南店｜台南市安南區海佃路一段215號</li>
+    <li>安和店｜台南市安南區安和路一段480號</li>
+    <li>安平店｜台南市安平區平豐路389號</li>
+    <li>新化店｜台南市新化區忠孝路116-1號</li>
+    <li>新市店｜台南市新市區復興路101號</li>
+    <li>崇德店｜台南市東區崇德路629號</li>
+    <li>永康店｜台南市永康區中正南路430號</li>
+    <li>大灣店｜台南市永康區民族路271號</li>
+    <li>麻豆店｜台南市麻豆區興中路172號</li>
+  </ul>
+</section>
+
+<footer>
+  <p>丹丹漢堡 Dan Dan Burger © 1984–2026｜速食南霸天，不吃不行。</p>
+  <p class="disc">本站為粉絲製作之形象示範網站（fan-made demo），非丹丹漢堡官方網站；資料彙整自公開來源，實際資訊以官方公告為準。</p>
+</footer>
+
+</body>
+</html>
